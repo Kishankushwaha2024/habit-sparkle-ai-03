@@ -2,94 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* HabitAI Design System — warm motivational theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm cream background */
+    --background: 36 100% 97%;
+    --foreground: 24 30% 18%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 24 30% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 24 30% 18%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Orange primary */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Yellow secondary */
+    --secondary: 43 96% 56%;
+    --secondary-foreground: 24 30% 18%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 36 40% 93%;
+    --muted-foreground: 24 20% 52%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Green accent */
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 36 30% 87%;
+    --input: 36 30% 87%;
+    --ring: 25 95% 53%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --orange: 25 95% 53%;
+    --orange-light: 32 100% 92%;
+    --yellow: 43 96% 56%;
+    --yellow-light: 48 100% 92%;
+    --green: 142 71% 45%;
+    --green-light: 142 60% 91%;
+    --purple: 262 80% 62%;
+    --purple-light: 262 60% 93%;
+    --blue: 212 96% 58%;
+    --blue-light: 212 70% 93%;
+    --pink: 340 82% 62%;
+    --pink-light: 340 70% 93%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 53%), hsl(43 96% 56%));
+    --gradient-card: linear-gradient(135deg, hsl(36 100% 97%), hsl(0 0% 100%));
+    --gradient-green: linear-gradient(135deg, hsl(142 71% 45%), hsl(162 71% 45%));
+    --gradient-warm: linear-gradient(180deg, hsl(36 100% 97%) 0%, hsl(32 100% 95%) 100%);
+
+    --shadow-card: 0 4px 24px -4px hsl(25 95% 53% / 0.15);
+    --shadow-glow: 0 0 40px hsl(25 95% 53% / 0.2);
+    --shadow-green: 0 4px 20px -4px hsl(142 71% 45% / 0.25);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -101,5 +83,123 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+    background: var(--gradient-warm);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-green {
+    background: var(--gradient-green);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-green {
+    box-shadow: var(--shadow-green);
+  }
+
+  .habit-card {
+    @apply bg-card rounded-2xl p-4 shadow-card border border-border/50 transition-all duration-200;
+  }
+
+  .habit-card:hover {
+    @apply shadow-glow -translate-y-0.5;
+  }
+
+  .tab-active {
+    background: var(--gradient-hero);
+    @apply text-primary-foreground rounded-xl;
+  }
+
+  .streak-badge {
+    background: linear-gradient(135deg, hsl(25 95% 53%), hsl(43 96% 56%));
+    @apply text-white text-xs font-bold px-2 py-0.5 rounded-full;
+  }
+
+  .mood-btn {
+    @apply flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-transparent transition-all duration-200 cursor-pointer;
+  }
+
+  .mood-btn:hover {
+    @apply -translate-y-1;
+  }
+
+  .mood-btn.selected {
+    @apply border-primary shadow-card;
+    background: hsl(var(--orange-light));
+  }
+
+  .chat-bubble-user {
+    background: var(--gradient-hero);
+    @apply text-white rounded-2xl rounded-tr-sm px-4 py-2 max-w-xs ml-auto;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-2 max-w-xs;
+  }
+
+  .progress-bar {
+    background: var(--gradient-hero);
+    @apply rounded-full h-2 transition-all duration-700;
+  }
+
+  /* Confetti animation */
+  @keyframes confetti-fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes celebrate-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .confetti-piece {
+    animation: confetti-fall linear forwards;
+  }
+
+  .celebrate {
+    animation: celebrate-bounce 0.5s ease-in-out 3;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+  }
+
+  .float-emoji {
+    animation: float-up 1.2s ease-out forwards;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.4) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
   }
 }
